@@ -1,117 +1,108 @@
-# 📝 Urdu OCR — Optical Character Recognition for Urdu Script
+<div align="center">
 
-<p align="center">
-  <strong>A deep learning-based Optical Character Recognition system for Urdu script with CUDA-accelerated training and audio model integration.</strong>
+# 📝 URDU-OCR
+
+### Deep Learning Optical Character Recognition for Urdu Script
+
+<p>
+<img src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white"/>
+<img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat&logo=pytorch&logoColor=white"/>
+<img src="https://img.shields.io/badge/CUDA-76B900?style=flat&logo=nvidia&logoColor=white"/>
+<img src="https://img.shields.io/badge/Pandas-150458?style=flat&logo=pandas&logoColor=white"/>
 </p>
 
-<p align="center">
-  ![Python](https://img.shields.io/badge/Language-Python-3776AB?style=for-the-badge&logo=python) ![GitHub](https://img.shields.io/badge/GitHub-rafay--byte-181717?style=for-the-badge&logo=github) ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
-</p>
+A custom deep learning OCR system for recognizing Urdu text from images,<br/>featuring CUDA-accelerated training, custom character vocabulary, and training visualization.
+
+</div>
 
 ---
 
-## 📋 Overview
+## Overview
 
-**Urdu OCR — Optical Character Recognition for Urdu Script** is a project by [Abdul Rafay Khalid (@rafay-byte)](https://github.com/rafay-byte).
+Urdu OCR tackles one of the more challenging problems in optical character recognition — recognizing Urdu script, which is written right-to-left with connected characters and context-dependent glyph shapes. This system uses a deep learning approach with CUDA-accelerated training to build a model capable of recognizing Urdu text from image inputs.
 
-A deep learning-based Optical Character Recognition system for Urdu script with CUDA-accelerated training and audio model integration.
+The project includes a complete training pipeline, custom character-to-index vocabulary mapping, and training history visualization to monitor model convergence.
 
----
+## Pipeline
 
-## ✨ Features
+```
+┌──────────┐    ┌──────────────────┐    ┌──────────────┐    ┌──────────────┐
+│  Input   │───▶│  Preprocessing   │───▶│  Deep Learning│───▶│  Recognized  │
+│  Image   │    │  & Augmentation  │    │  OCR Model    │    │  Urdu Text   │
+└──────────┘    └──────────────────┘    └──────────────┘    └──────────────┘
+                         │                      │
+                         ▼                      ▼
+                 ┌──────────────┐      ┌──────────────────┐
+                 │   Dataset    │      │ Training History  │
+                 │   (.tsv)     │      │  Visualization    │
+                 └──────────────┘      └──────────────────┘
+```
 
-- 📝 Urdu script character recognition
-- 📝 CUDA-accelerated deep learning
-- 📝 Custom character vocabulary mapping
-- 📝 Training history visualization
-- 📝 Audio model integration
+## Features
 
----
+- **Urdu Script Recognition** — Handles right-to-left text, connected characters, and context-dependent glyph shapes
+- **CUDA Acceleration** — GPU-accelerated training for faster model convergence (`cuda.py` for device verification)
+- **Custom Vocabulary** — Character-to-index mapping designed specifically for Urdu script
+- **Training Visualization** — Auto-generated training history plots to monitor loss and accuracy curves
+- **TSV Dataset Format** — Uses structured `final_main_dataset.tsv` for image-text pair management
+- **Audio Model Integration** — Extended pipeline with audio model training capability
 
-## 🛠️ Tech Stack
+## Training Results
+
+The training pipeline generates visualization of model convergence:
+
+![Training History](audio_training_history.png)
+
+## Tech Stack
 
 | Component | Technology |
-|-----------|-----------|
+|:---|:---|
 | **Language** | Python |
-| **PyTorch** | 🔥 Framework/Library |
-| **Pandas** | 🐼 Framework/Library |
-| **NumPy** | 🔢 Framework/Library |
+| **Deep Learning** | PyTorch |
+| **GPU Acceleration** | CUDA |
+| **Data Processing** | Pandas |
+| **Dataset** | Custom Urdu script TSV (image-text pairs) |
 
-
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```
 URDU-OCR/
-├── 📄 audio_training_history.png
-├── 📄 cuda.py
-├── 📁 Dataset/
-├── 📄 final_main_dataset.tsv
-└── 📄 TRAIN.py
+├── TRAIN.py                    # Main training script (20KB — full pipeline)
+├── cuda.py                     # CUDA device verification
+├── final_main_dataset.tsv      # Training dataset (image-text pairs)
+├── audio_training_history.png  # Training convergence visualization
+└── README.md
 ```
 
----
+## Usage
 
-## 🚀 Getting Started
-
-### Prerequisites
-
-- **Python 3.8+** (or relevant runtime)
-- **pip** package manager
-- **Git** for version control
-
-### Installation
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/rafay-byte/URDU-OCR.git
-   cd URDU-OCR
-   ```
-
-2. **Create a virtual environment (recommended):**
-   ```bash
-   python -m venv venv
-   source venv/bin/activate    # Linux/Mac
-   venv\Scripts\activate       # Windows
-   ```
-
-### Usage
-
-Refer to the project structure above and run the main script:
 ```bash
-python app.py    # or the main entry point
+# Clone the repository
+git clone https://github.com/rafay-byte/URDU-OCR.git
+cd URDU-OCR
+
+# Verify CUDA availability
+python cuda.py
+
+# Train the OCR model
+python TRAIN.py
 ```
 
----
+## Dataset
 
-## 🤝 Contributing
+The training data is stored in `final_main_dataset.tsv` (~5MB), containing image-text pairs for Urdu script recognition. Each entry maps an image to its corresponding Urdu text transcription.
 
-Contributions, issues, and feature requests are welcome!
+## Contributing
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+Contributions, issues, and feature requests are welcome. Feel free to check the issues page or submit a pull request.
 
----
+## License
 
-## 📝 License
-
-This project is provided as-is for educational and development purposes.
+This project is provided as-is for educational, research, and development purposes.
 
 ---
 
-## 👤 Author
+<div align="center">
+<sub>Developed by <a href="https://github.com/rafay-byte">Abdul Rafay Khalid</a> • BS AI Student @ PAF-IAST</sub>
+</div>
 
-**Abdul Rafay Khalid**
-
-- GitHub: [@rafay-byte](https://github.com/rafay-byte)
-- BS AI Student @ PAF-IAST
-
----
-
-<p align="center">
-  Made with ❤️ by <a href="https://github.com/rafay-byte">Abdul Rafay Khalid</a>
-</p>
